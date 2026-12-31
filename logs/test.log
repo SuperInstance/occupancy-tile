@@ -1,0 +1,33 @@
+   Compiling occupancy-tile v0.1.0 (/home/caseydigennaro/groksetup/holo-crates/occupancy-tile)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.45s
+     Running unittests src/lib.rs (target/debug/build/occupancy-tile/82145deddaf174a6/out/occupancy_tile-82145deddaf174a6)
+
+running 7 tests
+test sha256::tests::sha256_empty_and_abc ... ok
+test tests::false_empty_coarse_is_refused ... ok
+test tests::cell_index_matches_fixed_point_rule ... ok
+test tests::mean_half_can_hide_a_thin_occupied_child ... ok
+test tests::missing_is_not_empty_or_occupied ... ok
+test tests::or_hull_empty_only_if_every_child_empty ... ok
+test tests::or_hull_occupied_if_any_child_occupied ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/observe.rs (target/debug/build/occupancy-tile/4270cd6d65a8679e/out/observe-4270cd6d65a8679e)
+
+running 4 tests
+test observe_tape_digest_and_seed0_layout ... ok
+test tick0_occupied_count_is_64 ... ok
+test seed0_every_tick_or_hull_checks ... ok
+occupied_fine=5176 false_empty_or=0 false_empty_mean_half=10288
+test seed0_or_hull_false_empty_is_zero ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+   Doc-tests occupancy_tile
+
+running 1 test
+test src/lib.rs - (line 8) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
