@@ -33,8 +33,8 @@ pub use hull::{
 };
 pub use sha256::{hex32, sha256};
 pub use tape::{
-    load_observe, measure_seed0, parse_observe, ObserveRec, ObserveTape, Seed0Measure,
-    OBSERVE_ENV, ENTITIES, OBSERVE_SHA256, RECORD_BYTES, SEEDS, TAPE_RECORDS, TICKS,
+    load_observe, measure_seed0, parse_observe, ObserveRec, ObserveTape, Seed0Measure, ENTITIES,
+    OBSERVE_ENV, OBSERVE_SHA256, RECORD_BYTES, SEEDS, TAPE_RECORDS, TICKS,
 };
 
 #[cfg(test)]

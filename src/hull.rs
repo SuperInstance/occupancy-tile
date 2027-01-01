@@ -36,7 +36,9 @@ pub fn coarse_mean(fine: &Grid, factor: usize) -> Result<Vec<Option<f64>>, Occup
             let mut n = 0usize;
             for dy in 0..factor {
                 for dx in 0..factor {
-                    if let Some(bit) = fine.get(cx * factor + dx, cy * factor + dy)?.occupancy_bit()
+                    if let Some(bit) = fine
+                        .get(cx * factor + dx, cy * factor + dy)?
+                        .occupancy_bit()
                     {
                         sum += bit as f64;
                         n += 1;
@@ -52,7 +54,11 @@ pub fn coarse_mean(fine: &Grid, factor: usize) -> Result<Vec<Option<f64>>, Occup
 }
 
 /// Fail on any coarse empty cell that has a fine occupied child.
-pub fn check_no_false_empty(fine: &Grid, coarse: &Grid, factor: usize) -> Result<(), OccupancyError> {
+pub fn check_no_false_empty(
+    fine: &Grid,
+    coarse: &Grid,
+    factor: usize,
+) -> Result<(), OccupancyError> {
     check_factor(fine.side(), factor)?;
     if coarse.side() != fine.side() / factor {
         return Err(OccupancyError::ShapeMismatch);

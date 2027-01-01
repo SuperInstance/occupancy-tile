@@ -37,6 +37,11 @@ impl Grid {
         self.cells.len()
     }
 
+    /// True when the grid holds no cells.
+    pub fn is_empty(&self) -> bool {
+        self.cells.is_empty()
+    }
+
     /// Cells, row-major.
     pub fn cells(&self) -> &[Cell] {
         &self.cells
