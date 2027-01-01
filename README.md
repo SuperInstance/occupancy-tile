@@ -1,5 +1,7 @@
 # occupancy-tile
 
+[Source](https://github.com/SuperInstance/occupancy-tile) · [API docs](https://docs.rs/occupancy-tile) · [crates.io](https://crates.io/crates/occupancy-tile)
+
 `occupancy-tile` builds a fine occupancy grid and a coarse conservative OR hull. Coarse occupied is the OR of fine children. Coarse empty is legal only when every fine child is empty. Missing stays missing and distinct from empty and occupied.
 
 Mean pooling is not the conservative hull. This crate can measure mean-half pooling as a contrast. A coarse OR hull is a conservative view, not a proof.
@@ -8,10 +10,14 @@ Library name: `occupancy_tile`.
 
 ## Install
 
-This is an independent crate.
+```sh
+cargo add occupancy-tile
+```
+
+To run the tests from a clone:
 
 ```sh
-cargo test --offline
+cargo test
 ```
 
 ## Level 1 — occupy one position
@@ -46,6 +52,11 @@ The spasim observe tape is 20736 records of 40 bytes: `u64 t`, then `f64 x, y, v
 A successful OR hull shows that no coarse empty cell hid a fine occupied child under this reduction. It does not show that the fine scene is complete, that a missing cell is empty, that mean pooling is conservative, or that the hull is a planner certificate.
 
 Read [docs/guide.md](docs/guide.md) for the rules and [docs/agents.md](docs/agents.md) for the call contract.
+
+## Related crates
+
+- [`refine-demand`](https://crates.io/crates/refine-demand): refines only the tiles on an occupancy boundary
+- [`tile-splat`](https://crates.io/crates/tile-splat): puts occupancy cells into a GPU tile shape
 
 ## License
 
